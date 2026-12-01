@@ -1,0 +1,18 @@
+schema_version = "1.0.0"
+
+id = "bento"
+version = "0.0.1"
+name = "Bento"
+tagline = "A Blender to Nori scene exporter"
+maintainer = "unmaintained"
+type = "add-on"
+tags = ["Import-Export"]
+
+blender_version_min = "4.2.0"
+
+license = [
+  "SPDX:MIT",
+]
+
+[permissions]
+files = "Export Nori scene descriptions to disk"
