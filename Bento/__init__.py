@@ -1,13 +1,3 @@
-bl_info = {
-    "name": "Bento (Blender to Nori Exporter)",
-    "author": "TheCodec",
-    "version": (1, 0),
-    "blender": (4, 5, 0),
-    "location": "File > Export > Export to Nori (.xml)",
-    "description": "Exports each object and its material submeshes as separate OBJ files without modifying the scene.",
-    "category": "Import-Export",
-}
-
 import bpy
 import os
 import math
@@ -15,9 +5,9 @@ from bpy_extras.io_utils import ExportHelper
 import xml.etree.ElementTree as ET
 import xml.dom.minidom as minidom
 
-from Bento.export_materials import load_config, export_materials, convert_values
-from Bento.export_meshes import export_meshes
-from Bento.export_curves import export_curves
+from .export_materials import load_config, export_materials, convert_values
+from .export_meshes import export_meshes
+from .export_curves import export_curves
 
 
 def update_sample_count(self, context):
@@ -130,7 +120,7 @@ class ExportSettings(bpy.types.PropertyGroup):
 
 
 class Bento_Preferences(bpy.types.AddonPreferences):
-    bl_idname = __name__
+    bl_idname = __package__
 
     # config file is in the same directory as this __init__.py
     path = os.path.dirname(__file__)
@@ -209,7 +199,7 @@ class EXPORT_OT_nori(bpy.types.Operator, ExportHelper):
             self.report({"ERROR"}, "No camera found in the scene.")
             return {"CANCELLED"}
 
-        config = load_config(bpy.context.preferences.addons[__name__].preferences)
+        config = load_config(bpy.context.preferences.addons[__package__].preferences)
         texture_dir = ""
         if self.export_settings.export_textures:
             texture_dir = os.path.join(os.path.dirname(self.filepath), "textures")
