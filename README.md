@@ -2,6 +2,8 @@
 ![](logo.png)
 A Blender to [Nori](https://github.com/wjakob/nori) export plugin. Inspired by [BlenderNoriPlugin](https://github.com/Phil26AT/BlenderNoriPlugin) but written from scratch for Blender 4.5+ with some additional features.
 
+This fork updates the plugin to Blender's newer extension format (added in version 4.2), and includes additions made by [AlexLike](https://github.com/AlexLike/Bento). Plugin created by [TheCodecOfficial](https://github.com/TheCodecOfficial).
+
 ## Features
 
 - Exports Blender scenes to Nori (XML) format
@@ -16,11 +18,13 @@ A Blender to [Nori](https://github.com/wjakob/nori) export plugin. Inspired by [
 
 ## Installation
 
-1. Download the latest release from the [releases page](https://github.com/TheCodecOfficial/Bento/releases/latest).
-2. In Blender, go to `Edit > Preferences > Add-ons > Install...`
-3. Select the downloaded ZIP file and click `Install Add-on`.
+1. Run `blender --command extension build --source-dir=Bento` in the repository root. This creates a ZIP file named "bento-*\<version>*.zip"
+2. In Blender, go to `Edit > Preferences > Add-ons`, then find an option like `Install from Disk...` (possibly hidden in a drop down menu in the top right).
+3. Select the ZIP file and click `Install from Disk`.
 4. Enable the add-on by checking the box next to "Bento" in the add-ons list.
 5. Save preferences if desired.
+
+To uninstall, go to `Edit > Preferences > Get Extensions` and search for Bento. In the side menu, select `Uninstall`.
 
 ## Usage
 
